@@ -1,0 +1,4 @@
+
+dbt-core==1.7.11
+dbt-snowflake==1.7.3
+snowflake-connector-python==3.10.1

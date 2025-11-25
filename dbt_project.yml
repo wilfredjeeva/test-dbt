@@ -1,0 +1,42 @@
+
+name: 'wcc_dbt_demo'
+version: '1.0.0'
+config-version: 2
+
+profile: 'wcc_dbt_demo'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+
+require-dbt-version: [">=1.7.0", "<2.0.0"]
+
+# Keep everything in one database for the trial and split by schema (medallion)
+seeds:
+  +database: DBT_DEMO
+  +schema: LANDING
+
+models:
+  wcc_dbt_demo:
+    +materialized: table
+
+    bronze:
+      +database: DBT_DEMO
+      +schema: BRONZE
+      +tags: ['bronze']
+
+    silver:
+      +database: DBT_DEMO
+      +schema: SILVER
+      +tags: ['silver']
+
+    gold:
+      +database: DBT_DEMO
+      +schema: GOLD
+      +tags: ['gold']
+
+# Enable docs generation locally if you want
+vars: {}

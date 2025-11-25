@@ -1,0 +1,26 @@
+
+version: 2
+
+models:
+  - name: customers_bronze
+    description: "Standardized customers from seeds"
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: first_name
+        tests: [not_null]
+      - name: last_name
+        tests: [not_null]
+
+  - name: orders_bronze
+    description: "Standardized orders from seeds"
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: amount
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

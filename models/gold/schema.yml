@@ -1,0 +1,19 @@
+
+version: 2
+
+models:
+  - name: customer_revenue
+    description: "Revenue by customer"
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: order_count
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: total_amount
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

@@ -1,0 +1,16 @@
+
+version: 2
+
+models:
+  - name: orders_enriched
+    description: "Paid orders joined to customers"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [order_id, customer_id]
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
