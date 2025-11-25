@@ -86,4 +86,22 @@ wcc_dbt_demo:
       threads: 4
       client_session_keep_alive: false
 ```
+
+## Diagram
+```mermaid
+flowchart LR
+  subgraph GitHub
+    A[PR opened] -->|ci| B[dbt-ci workflow]
+    C[Push to main or Manual] -->|cd| D[dbt-deploy workflow]
+  end
+  D -->|connects with secrets| S(Snowflake)
+  B --> S
+  S -->|Seeds -> LANDING| L[DBT_DEMO.LANDING]
+  S -->|Bronze models| BR[DBT_DEMO.BRONZE]
+  S -->|Silver models| SI[DBT_DEMO.SILVER]
+  S -->|Gold models| GO[DBT_DEMO.GOLD]
+```
+
 ---
+
+Happy building! ✨

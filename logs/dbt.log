@@ -1,0 +1,85 @@
+[0m16:49:57.484177 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFF07F950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFC3CC380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFF07CB90>]}
+
+
+============================== 16:49:57.600588 | 12ca8bda-492e-425d-8e69-ff3b4694a27a ==============================
+[0m16:49:57.600588 [info ] [MainThread]: Running with dbt=1.9.0
+[0m16:49:57.602589 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': 'c:\\Users\\pasivalingam\\repos\\test-dbt\\logs', 'version_check': 'True', 'profiles_dir': 'C:\\Users\\pasivalingam\\.dbt', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'log_format': 'default', 'invocation_command': 'dbt ', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m16:49:58.049307 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '12ca8bda-492e-425d-8e69-ff3b4694a27a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFF49F0B0>]}
+[0m16:49:58.340257 [debug] [MainThread]: Set downloads directory='C:\Users\PASIVA~1\AppData\Local\Temp\dbt-downloads-xvy24v0a'
+[0m16:49:58.341252 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m16:49:59.277516 [debug] [MainThread]: Response from registry index: GET https://hub.getdbt.com/api/v1/index.json 200
+[0m16:49:59.284098 [debug] [MainThread]: Making package registry request: GET https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json
+[0m16:50:00.271310 [debug] [MainThread]: Response from registry: GET https://hub.getdbt.com/api/v1/dbt-labs/dbt_utils.json 200
+[0m16:50:00.323468 [info ] [MainThread]: Updating lock file in file path: C:\Users\pasivalingam\repos\test-dbt/package-lock.yml
+[0m16:50:00.337090 [debug] [MainThread]: Set downloads directory='C:\Users\PASIVA~1\AppData\Local\Temp\dbt-downloads-vdc_rgvx'
+[0m16:50:00.346442 [info ] [MainThread]: Installing dbt-labs/dbt_utils
+[0m16:50:12.973735 [error] [MainThread]: Encountered an error:
+[WinError 32] The process cannot access the file because it is being used by another process: 'dbt_packages\\dbt-utils-1.1.1\\integration_tests'
+[0m16:50:13.054559 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 847, in move
+    os.rename(src, real_dst)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'dbt_packages\\dbt-utils-1.1.1' -> 'dbt_packages\\dbt_utils'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\cli\requires.py", line 153, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\cli\requires.py", line 103, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\cli\requires.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\cli\requires.py", line 264, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\cli\main.py", line 455, in deps
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\task\deps.py", line 254, in run
+    package.install(self.project, renderer)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\deps\registry.py", line 63, in install
+    self._install(project, renderer)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\deps\base.py", line 121, in _install
+    connection_exception_retry(download_untar_fn, 5)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt_common\utils\connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt\deps\base.py", line 133, in download_and_untar
+    system.untar_package(tar_path, deps_path, package_name)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt_common\clients\system.py", line 646, in untar_package
+    dbt_common.clients.system.rename(downloaded_path, desired_path, force=True)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\site-packages\dbt_common\clients\system.py", line 609, in rename
+    shutil.move(from_path, to_path)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 865, in move
+    rmtree(src)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.rmdir, fullname, err)
+  File "C:\Users\pasivalingam\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 627, in _rmtree_unsafe
+    os.rmdir(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'dbt_packages\\dbt-utils-1.1.1\\integration_tests'
+
+[0m16:50:13.055684 [debug] [MainThread]: Command `cli deps` failed at 16:50:13.055684 after 16.06 seconds
+[0m16:50:13.055684 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFBA793D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFF54B770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026AFF54B350>]}
+[0m16:50:13.057205 [debug] [MainThread]: Flushing usage events
+[0m16:50:14.667815 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:50:16.704541 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124AF2A480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124D2A28D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124D6382C0>]}
+
+
+============================== 16:50:16.713628 | d5bd1e33-0987-42db-8a45-b09b61a97b6e ==============================
+[0m16:50:16.713628 [info ] [MainThread]: Running with dbt=1.9.0
+[0m16:50:16.714187 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': 'C:\\Users\\pasivalingam\\.dbt', 'fail_fast': 'False', 'debug': 'False', 'log_path': 'logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'log_format': 'default', 'invocation_command': 'dbt ', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m16:50:16.715282 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path c:\Users\pasivalingam\repos\test-dbt\dbt_packages\dbt-utils-1.1.1\integration_tests\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:50:16.717101 [debug] [MainThread]: Command `cli deps` failed at 16:50:16.716560 after 0.34 seconds
+[0m16:50:16.717817 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124D9DDBB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124D9DF290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002124DA2F860>]}
+[0m16:50:16.718333 [debug] [MainThread]: Flushing usage events
+[0m16:50:18.417367 [debug] [MainThread]: An error was encountered while trying to flush usage events
